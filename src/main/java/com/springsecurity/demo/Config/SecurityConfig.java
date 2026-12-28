@@ -2,9 +2,12 @@ package com.springsecurity.demo.Config;
 
 import com.springsecurity.demo.Filter.JWTAuthFilter;
 import com.springsecurity.demo.Service.CustomerUserDetailsService;
+import com.springsecurity.demo.entity.Permission;
+import com.springsecurity.demo.entity.Role;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -31,6 +34,10 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable).
                 authorizeHttpRequests((auth->
                         auth.requestMatchers("/authenticate").permitAll().
+                                requestMatchers("/api/weather/health").hasRole(Role.ADMIN.name()).
+                                requestMatchers(HttpMethod.GET,"/api/weather").hasAuthority(Permission.WEATHER_READ.name()).
+                                requestMatchers(HttpMethod.POST,"/api/weather").hasAuthority(Permission.WEATHER_WRITE.name()).
+                                requestMatchers(HttpMethod.DELETE,"/api/weather").hasAuthority(Permission.WEATHER_DELETE.name()).
                                 anyRequest().authenticated()));
 //                .httpBasic(withDefaults());
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
