@@ -12,6 +12,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -25,6 +26,7 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Autowired
@@ -35,9 +37,9 @@ public class SecurityConfig {
                 authorizeHttpRequests((auth->
                         auth.requestMatchers("/authenticate").permitAll().
                                 requestMatchers("/api/weather/health").hasRole(Role.ADMIN.name()).
-                                requestMatchers(HttpMethod.GET,"/api/weather").hasAuthority(Permission.WEATHER_READ.name()).
-                                requestMatchers(HttpMethod.POST,"/api/weather").hasAuthority(Permission.WEATHER_WRITE.name()).
-                                requestMatchers(HttpMethod.DELETE,"/api/weather").hasAuthority(Permission.WEATHER_DELETE.name()).
+//                                requestMatchers(HttpMethod.GET,"/api/weather").hasAuthority(Permission.WEATHER_READ.name()).
+//                                requestMatchers(HttpMethod.POST,"/api/weather").hasAuthority(Permission.WEATHER_WRITE.name()).
+//                                requestMatchers(HttpMethod.DELETE,"/api/weather").hasAuthority(Permission.WEATHER_DELETE.name()).
                                 anyRequest().authenticated()));
 //                .httpBasic(withDefaults());
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

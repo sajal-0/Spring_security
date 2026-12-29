@@ -5,6 +5,7 @@ import com.springsecurity.demo.entity.Weather;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,6 +20,7 @@ public class WeatherController {
 
         // Add weather
         @PostMapping
+        @PreAuthorize("hasAuthority('WEATHER_WRITE')")
         public ResponseEntity<Weather> addWeather(
                 @RequestBody Weather weather) {
 
@@ -28,6 +30,7 @@ public class WeatherController {
 
         // Get all weather
         @GetMapping
+        @PreAuthorize("hasAuthority('WEATHER_READ')")
         public ResponseEntity<List<Weather>> getAllWeather() {
 
             return ResponseEntity.ok(weatherService.getAllWeather());
@@ -51,6 +54,7 @@ public class WeatherController {
 
         // Get weather by country
         @GetMapping("/country/{country}")
+        @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
         public ResponseEntity<List<Weather>> getWeatherByCountry(
                 @PathVariable String country) {
 
@@ -69,6 +73,7 @@ public class WeatherController {
 
         // Delete weather
         @DeleteMapping("/{id}")
+        @PreAuthorize("hasRole('ADMIN')")
         public ResponseEntity<String> deleteWeather(
                 @PathVariable Long id) {
 
